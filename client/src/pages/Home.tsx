@@ -119,6 +119,7 @@ export default function Home() {
     {
       role: "Desenvolvedor Back-End & Engenheiro de Automação",
       company: "CoreAgents",
+      logo: "/manus-storage/pasted_file_GSSvNi_image_f48c4199.png",
       period: "Fev 2024 - Dez 2024",
       description: "Desenvolvi e mantive sistemas de autenticação e autorização, implementando camadas de middleware, validação e controles de segurança. Construí APIs backend escaláveis e integrações usando Node.js e PostgreSQL, focando em confiabilidade e manutenibilidade. Implementei soluções de observabilidade com Grafana, criando painéis automatizados para monitoramento de aplicações e operacional. Projetei scripts de testes automatizados e mecanismos de segurança incluindo rate limiting, proteção XSS e prevenção de SQL Injection. Integrei bancos de dados com armazenamento AWS S3 usando fluxos de trabalho orientados por metadados e padrões de observabilidade. Contribuí para integrações de infraestrutura em nuvem AWS e fluxos de trabalho de automação para apoiar operações comerciais.",
       skills: ["Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker", "Grafana", "Redis", "n8n"],
@@ -311,7 +312,7 @@ export default function Home() {
             </div>
 
             {/* LogoLoop Animation */}
-            <FadeUp delay={0.3}>
+            <FadeUp delay={0.5}>
               <div className="mt-8">
                 <h3 className="text-center text-sm font-bold tracking-widest uppercase text-accent mb-8">Tecnologias em Uso</h3>
                 <div style={{ height: '120px', position: 'relative', overflow: 'hidden' }}>
@@ -335,8 +336,22 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
-        <div className="max-w-5xl mx-auto">
+      <section id="projects" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background overflow-hidden">
+        <div className="absolute inset-0 opacity-20 -z-10">
+          <LiquidEther
+            mouseForce={20}
+            cursorSize={100}
+            isViscous={false}
+            viscous={30}
+            colors={["#84CC16","#84CC16","#015b09"]}
+            autoDemo
+            autoSpeed={0.5}
+            autoIntensity={2.2}
+            isBounce={false}
+            resolution={0.5}
+          />
+        </div>
+        <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-20">
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
@@ -405,8 +420,22 @@ export default function Home() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
-        <div className="max-w-4xl mx-auto">
+      <section id="experience" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background overflow-hidden">
+        <div className="absolute inset-0 opacity-20 -z-10">
+          <LiquidEther
+            mouseForce={20}
+            cursorSize={100}
+            isViscous={false}
+            viscous={30}
+            colors={["#84CC16","#84CC16","#015b09"]}
+            autoDemo
+            autoSpeed={0.5}
+            autoIntensity={2.2}
+            isBounce={false}
+            resolution={0.5}
+          />
+        </div>
+        <div className="max-w-4xl mx-auto relative z-10">
           <div className="text-center mb-20">
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
@@ -457,8 +486,22 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
-        <div className="max-w-4xl mx-auto">
+      <section id="contact" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background overflow-hidden">
+        <div className="absolute inset-0 opacity-20 -z-10">
+          <LiquidEther
+            mouseForce={20}
+            cursorSize={100}
+            isViscous={false}
+            viscous={30}
+            colors={["#84CC16","#84CC16","#015b09"]}
+            autoDemo
+            autoSpeed={0.5}
+            autoIntensity={2.2}
+            isBounce={false}
+            resolution={0.5}
+          />
+        </div>
+        <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
