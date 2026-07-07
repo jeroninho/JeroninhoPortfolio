@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, ExternalLink, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import GlassCard from "@/components/GlassCard";
-import LiquidBackground from "@/components/LiquidBackground";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import LiquidEther from "@/components/LiquidEther";
 
 const PORTFOLIO_BG = "/manus-storage/portfolio_bg_e570bc95.png";
 const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
@@ -73,8 +73,14 @@ export default function Home() {
 
   const projects = [
     {
+      title: "SocialMetaCollector",
+      description: "Desenvolveu uma plataforma de gerenciamento e automação de mídia social que se integra com YouTube, Facebook, Instagram, X (Twitter), TikTok, LinkedIn e Google Ads através da autenticação OAuth 2.0. A plataforma centraliza análises, métricas de engajamento e gerenciamento de contas em múltiplas redes sociais. Os principais recursos incluem agendamento e publicação automatizados de vídeos, permitindo que os usuários façam upload de conteúdo uma vez e o distribuam automaticamente para plataformas selecionadas em datas e horas predefinidas. A solução foi projetada para simplificar operações de mídia social, melhorar fluxos de trabalho de gerenciamento de conteúdo e fornecer insights de desempenho unificados em múltiplos canais.",
+      tags: ["Node.js", "Puppeteer", "Redis", "PostgreSQL", "Docker", "BullMQ"],
+      highlights: ["Scrapers Puppeteer Resilientes", "Filas Assíncronas BullMQ", "Mapeamento de Banco de Dados Relacional", "Cache Redis de Alta Velocidade"],
+    },
+    {
       title: "Plataforma de Inteligência de Feedback de Clientes com IA",
-      description: "Projetei e implementei uma plataforma de inteligência de feedback de clientes alimentada por IA usando n8n, Jira Cloud, Atlassian Rovo, Zendesk, Consumidor.gov.br, PostgreSQL e Grafana. A solução analisa automaticamente conversas de suporte ao cliente sempre que um ticket Jira é criado. Através da integração com Atlassian Rovo Agents, as transcrições dos clientes são recuperadas do Zendesk e processadas usando análise de sentimento orientada por IA para gerar tags de metadados acionáveis relacionadas à satisfação do cliente, pontos de frustração e qualidade do serviço. Essas informações são armazenadas em um banco de dados centralizado e visualizadas através de painéis Grafana, permitindo que equipes de liderança identifiquem pontos problemáticos recorrentes, monitorem tendências de sentimento dos clientes, priorizem melhorias operacionais e apoiem a tomada de decisão estratégica através de análises orientadas por dados.",
+      description: "Projetei e implementei uma plataforma de inteligência de feedback de clientes alimentada por IA usando n8n, Jira Cloud, Atlassian Rovo, Zendesk, Consumidor.gov.br, PostgreSQL e Grafana. A solução analisa automaticamente conversas de suporte ao cliente sempre que um ticket Jira é criado. Através da integração com Atlassian Rovo Agents, as transcrições dos clientes são recuperadas do Zendesk e processadas usando análise de sentimento orientada por IA para gerar tags de metadados acionáveis relacionadas à satisfação do cliente, pontos de frustração e qualidade do serviço. Essas informações são armazenadas em um banco de dados centralizado e visualizadas através de painéis Grafana.",
       tags: ["Jira Cloud", "N8N", "NodeJS", "OpenAI API", "Zendesk", "Grafana", "Atlassian Rovo"],
       highlights: ["Agentes Roteadores Multi-plataforma Dinâmicos", "Recuperação de Vetores PGSQL", "Pipelines de Validação RAG"],
     },
@@ -226,13 +232,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Skills Section with LiquidBackground */}
+      {/* Skills Section with LiquidEther */}
       <section id="skills" className="relative z-10 py-32 px-6 border-t border-white/10 overflow-hidden">
-        <div className="absolute inset-0 opacity-20 -z-10">
-          <LiquidBackground
-            colors={["#84CC16", "#84CC16", "#015b09"]}
-            width={1080}
-            height={1080}
+        <div className="absolute inset-0 opacity-30 -z-10">
+          <LiquidEther
+            mouseForce={20}
+            cursorSize={100}
+            isViscous={false}
+            viscous={30}
+            colors={["#84CC16","#84CC16","#015b09"]}
+            autoDemo
+            autoSpeed={0.5}
+            autoIntensity={2.2}
+            isBounce={false}
+            resolution={0.5}
           />
         </div>
 
