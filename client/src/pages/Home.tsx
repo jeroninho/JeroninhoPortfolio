@@ -7,6 +7,10 @@ import GlassCard from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import LiquidEther from "@/components/LiquidEther";
+import BlurText from "@/components/BlurText";
+import LogoLoop from "@/components/LogoLoop";
+import { SiNodedotjs, SiPostgresql, SiDocker, SiRedis, SiTypescript } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 const PORTFOLIO_BG = "/manus-storage/portfolio_bg_e570bc95.png";
 const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
@@ -61,14 +65,23 @@ export default function Home() {
     },
     {
       category: "IA & Automação",
-      icon: "fab fa-openai",
+      icon: "fas fa-robot",
       items: ["LangChain", "n8n", "OpenAI API", "Machine Learning", "Agentes IA", "Automação de Fluxos"],
     },
     {
       category: "Integração & DevOps",
       icon: "fab fa-docker",
       items: ["Grafana", "Jira Cloud", "Zendesk", "Google Workspace", "Slack API", "Design de API"],
-    },
+    }
+  ];
+
+  const techLogos = [
+    { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org" },
+    { node: <SiTypescript />, title: "TypeScript", href: "https://www.typescriptlang.org" },
+    { node: <SiPostgresql />, title: "PostgreSQL", href: "https://www.postgresql.org" },
+    { node: <SiDocker />, title: "Docker", href: "https://www.docker.com" },
+    { node: <FaAws />, title: "AWS", href: "https://aws.amazon.com" },
+    { node: <SiRedis />, title: "Redis", href: "https://redis.io" },
   ];
 
   const projects = [
@@ -205,9 +218,13 @@ export default function Home() {
                   <div className="h-px w-8 bg-accent" />
                   <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">01. Sobre</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                  Por Trás do Código
-                </h2>
+                <BlurText
+                  text="Por Trás do Código"
+                  delay={200}
+                  animateBy="words"
+                  direction="top"
+                  className="text-4xl md:text-5xl font-extrabold tracking-tight text-white"
+                />
                 <p className="text-foreground/70 text-base leading-relaxed">
                   Sou um Desenvolvedor Back-End orientado por resultados e Especialista em Automação. Minha paixão está em construir sistemas invisíveis que resolvem problemas tangíveis. Foco em desenvolver APIs limpas, projetar arquiteturas de banco de dados resilientes e implantar integrações personalizadas que conectam tecnologias legadas com plataformas em nuvem modernas.
                 </p>
@@ -266,27 +283,50 @@ export default function Home() {
             </FadeUp>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {skills.map((skill, idx) => (
-              <GlassCard key={skill.category} delay={idx * 0.1}>
-                <div className="space-y-4">
-                  <div className="text-3xl">
-                    <i className={skill.icon}></i>
+          <div className="space-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {skills.map((skill, idx) => (
+                <GlassCard key={skill.category} delay={idx * 0.1}>
+                  <div className="space-y-4">
+                    <div className="text-3xl">
+                      <i className={skill.icon}></i>
+                    </div>
+                    <h3 className="text-lg font-bold text-white">{skill.category}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {skill.items.map((item) => (
+                        <span
+                          key={item}
+                          className="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs font-medium text-accent"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-white">{skill.category}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {skill.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-3 py-1 bg-accent/10 border border-accent/30 rounded-full text-xs font-medium text-accent"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+                </GlassCard>
+              ))}
+            </div>
+
+            {/* LogoLoop Animation */}
+            <FadeUp delay={0.3}>
+              <div className="mt-8">
+                <h3 className="text-center text-sm font-bold tracking-widest uppercase text-accent mb-8">Tecnologias em Uso</h3>
+                <div style={{ height: '120px', position: 'relative', overflow: 'hidden' }}>
+                  <LogoLoop
+                    logos={techLogos}
+                    speed={160}
+                    direction="left"
+                    logoHeight={60}
+                    gap={60}
+                    hoverSpeed={110}
+                    scaleOnHover
+                    fadeOut
+                    fadeOutColor="#0a0a0a"
+                    ariaLabel="Tecnologias utilizadas"
+                  />
                 </div>
-              </GlassCard>
-            ))}
+              </div>
+            </FadeUp>
           </div>
         </div>
       </section>
