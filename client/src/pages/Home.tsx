@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, Github, Linkedin, ExternalLink, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Mail, ExternalLink, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import GlassCard from "@/components/GlassCard";
+import LiquidBackground from "@/components/LiquidBackground";
 import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 
 const PORTFOLIO_BG = "/manus-storage/portfolio_bg_e570bc95.png";
-const PROFILE_ILLUSTRATION = "/manus-storage/profile_illustration_01f7a3c0.png";
-const SVG_ILLUSTRATION = "/manus-storage/31590523_7805001_f18d834e.svg";
+const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
 
 interface FadeUpProps {
   children: React.ReactNode;
@@ -44,53 +45,61 @@ const BlurIn = ({ children, delay = 0 }: BlurInProps) => (
 );
 
 export default function Home() {
+  // Carregar FontAwesome
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://kit.fontawesome.com/5d780a426c.js";
+    script.crossOrigin = "anonymous";
+    document.head.appendChild(script);
+  }, []);
+
   const skills = [
     {
-      category: "Backend Engineering",
-      icon: "⚙️",
+      category: "Engenharia Backend",
+      icon: "fab fa-dev",
       items: ["Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker", "Redis"],
     },
     {
-      category: "AI & Automation",
-      icon: "🤖",
-      items: ["LangChain", "n8n", "OpenAI API", "Machine Learning", "AI Agents", "Workflow Automation"],
+      category: "IA & Automação",
+      icon: "fab fa-openai",
+      items: ["LangChain", "n8n", "OpenAI API", "Machine Learning", "Agentes IA", "Automação de Fluxos"],
     },
     {
-      category: "Integration & DevOps",
-      icon: "🔗",
-      items: ["Grafana", "Jira Cloud", "Zendesk", "Google Workspace", "Slack API", "API Design"],
+      category: "Integração & DevOps",
+      icon: "fab fa-docker",
+      items: ["Grafana", "Jira Cloud", "Zendesk", "Google Workspace", "Slack API", "Design de API"],
     },
   ];
 
   const projects = [
     {
-      title: "AI-Powered Customer Feedback Intelligence",
-      description: "Designed and implemented an AI-powered customer feedback intelligence platform using n8n, Jira Cloud, Atlassian Rovo, Zendesk, and Grafana. Automatically analyzes customer support conversations and generates actionable metadata tags for sentiment analysis.",
-      tags: ["Jira Cloud", "N8N", "NodeJS", "OpenAI API", "Zendesk", "Grafana"],
-      highlights: ["Dynamic Multi-platform Router Agents", "PGSQL Vector Retrieval", "RAG Validation Pipelines"],
+      title: "Plataforma de Inteligência de Feedback de Clientes com IA",
+      description: "Projetei e implementei uma plataforma de inteligência de feedback de clientes alimentada por IA usando n8n, Jira Cloud, Atlassian Rovo, Zendesk, Consumidor.gov.br, PostgreSQL e Grafana. A solução analisa automaticamente conversas de suporte ao cliente sempre que um ticket Jira é criado. Através da integração com Atlassian Rovo Agents, as transcrições dos clientes são recuperadas do Zendesk e processadas usando análise de sentimento orientada por IA para gerar tags de metadados acionáveis relacionadas à satisfação do cliente, pontos de frustração e qualidade do serviço. Essas informações são armazenadas em um banco de dados centralizado e visualizadas através de painéis Grafana, permitindo que equipes de liderança identifiquem pontos problemáticos recorrentes, monitorem tendências de sentimento dos clientes, priorizem melhorias operacionais e apoiem a tomada de decisão estratégica através de análises orientadas por dados.",
+      tags: ["Jira Cloud", "N8N", "NodeJS", "OpenAI API", "Zendesk", "Grafana", "Atlassian Rovo"],
+      highlights: ["Agentes Roteadores Multi-plataforma Dinâmicos", "Recuperação de Vetores PGSQL", "Pipelines de Validação RAG"],
     },
     {
-      title: "AI Scheduling Agent",
-      description: "A multi-tiered booking integration running on n8n. The system reviews incoming meeting emails, identifies potential slots in Google Calendar, checks CRM systems to log client information, and automatically coordinates dates.",
-      tags: ["n8n", "TypeScript", "OpenAI API", "Google Calendar API", "HubSpot"],
-      highlights: ["n8n Visual Automation", "Calendar API Concurrency", "HubSpot CRM Sync"],
+      title: "Agente de Agendamento com IA",
+      description: "Um sistema de integração de agendamento em múltiplas camadas executado em n8n. O sistema revisa emails de reuniões recebidas, identifica slots potenciais no Google Calendar, verifica sistemas de CRM para registrar informações do cliente e coordena automaticamente datas. O sistema também integra Jira Cloud, Zendesk, Consumidor.gov, e Google Workspace para otimizar fluxos de trabalho de suporte e gestão de dados.",
+      tags: ["n8n", "TypeScript", "OpenAI API", "Google Calendar API", "HubSpot", "Jira Cloud"],
+      highlights: ["Automação Visual n8n", "Concorrência da API do Calendar", "Sincronização CRM HubSpot"],
     },
   ];
 
   const experience = [
     {
-      role: "Data Analyst & AI Automation Engineer",
+      role: "Analista de Dados & Engenheiro de Automação com IA",
       company: "Kaizen Gaming",
-      period: "Jan 2025 - May 2026",
-      description: "Conducted research, system modeling, and machine learning initiatives. Developed AI Agents and automation solutions that significantly improved team productivity.",
-      skills: ["NodeJS", "Machine Learning", "AI Agents", "n8n", "Slack API", "Jira Cloud"],
+      period: "Jan 2025 - Maio 2026",
+      description: "Conduzi pesquisa, modelagem de sistemas e iniciativas de aprendizado de máquina para enfrentar desafios comerciais e operacionais. Desenvolvi Agentes IA e soluções de automação que melhoraram significativamente a produtividade da equipe e a eficiência do fluxo de trabalho. Criei um bot Slack com notificações em tempo real e recursos de observabilidade para equipes de gestão e operações. Integrei Jira Cloud, Zendesk, Consumidor.gov e Google Workspace para otimizar processos de suporte e gestão de dados. Construí um pipeline de conhecimento IA automatizado integrado com Confluence para melhorar a acessibilidade de informações e gestão de conhecimento.",
+      skills: ["NodeJS", "Machine Learning", "Agentes IA", "n8n", "Slack API", "Jira Cloud", "Zendesk", "Google Workspace"],
     },
     {
-      role: "Back-End Developer & Automation Engineer",
+      role: "Desenvolvedor Back-End & Engenheiro de Automação",
       company: "CoreAgents",
-      period: "Feb 2024 - Dec 2024",
-      description: "Developed and maintained authentication systems, built scalable backend APIs, and implemented observability solutions with Grafana.",
-      skills: ["Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker", "Grafana"],
+      period: "Fev 2024 - Dez 2024",
+      description: "Desenvolvi e mantive sistemas de autenticação e autorização, implementando camadas de middleware, validação e controles de segurança. Construí APIs backend escaláveis e integrações usando Node.js e PostgreSQL, focando em confiabilidade e manutenibilidade. Implementei soluções de observabilidade com Grafana, criando painéis automatizados para monitoramento de aplicações e operacional. Projetei scripts de testes automatizados e mecanismos de segurança incluindo rate limiting, proteção XSS e prevenção de SQL Injection. Integrei bancos de dados com armazenamento AWS S3 usando fluxos de trabalho orientados por metadados e padrões de observabilidade. Contribuí para integrações de infraestrutura em nuvem AWS e fluxos de trabalho de automação para apoiar operações comerciais.",
+      skills: ["Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker", "Grafana", "Redis", "n8n"],
     },
   ];
 
@@ -107,7 +116,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <motion.img
             src={PORTFOLIO_BG}
-            alt="Tropical leaves background"
+            alt="Fundo de folhas tropicais"
             className="w-full h-full object-cover"
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
@@ -122,7 +131,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/[0.05] border border-white/10 rounded-full backdrop-blur-md mb-8">
               <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
               <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">
-                Available for Select Projects
+                Disponível para Projetos Selecionados
               </span>
             </div>
           </FadeUp>
@@ -135,13 +144,13 @@ export default function Home() {
 
           <BlurIn delay={0.35}>
             <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium tracking-tight text-accent mb-6 sm:mb-8 max-w-2xl mx-auto">
-              Back-End Developer & Automation Engineer
+              Desenvolvedor Back-End & Engenheiro de Automação
             </h2>
           </BlurIn>
 
           <FadeUp delay={0.5}>
             <p className="text-xs sm:text-sm md:text-base lg:text-lg text-foreground/70 max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10">
-              I architect robust databases, scalable microservices, and autonomous AI Agent systems that automate complex business processes. Focused on reliability, speed, and cloud-native standards.
+              Arquiteto bancos de dados robustos, microsserviços escaláveis e sistemas autônomos de Agentes IA que automatizam processos comerciais complexos. Focado em confiabilidade, velocidade e padrões nativos em nuvem.
             </p>
           </FadeUp>
 
@@ -152,7 +161,7 @@ export default function Home() {
                 className="w-full sm:w-auto bg-white text-background hover:bg-white/90"
               >
                 <a href="#projects">
-                  View Projects
+                  Ver Projetos
                   <ArrowUpRight className="w-4 h-4 ml-2" />
                 </a>
               </Button>
@@ -161,7 +170,7 @@ export default function Home() {
                 variant="outline"
                 className="w-full sm:w-auto border-white/20 text-white hover:bg-white/5"
               >
-                <a href="#contact">Contact Me</a>
+                <a href="#contact">Entre em Contato</a>
               </Button>
             </div>
           </FadeUp>
@@ -173,7 +182,7 @@ export default function Home() {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          <span className="text-xs tracking-widest font-mono uppercase text-foreground/50">Scroll</span>
+          <span className="text-xs tracking-widest font-mono uppercase text-foreground/50">Rolar</span>
           <div className="h-4 w-2 border border-white/30 rounded-full flex justify-center p-0.5">
             <div className="h-1 w-1 bg-white rounded-full" />
           </div>
@@ -188,16 +197,16 @@ export default function Home() {
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="h-px w-8 bg-accent" />
-                  <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">01. About</span>
+                  <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">01. Sobre</span>
                 </div>
                 <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                  Behind the Code
+                  Por Trás do Código
                 </h2>
                 <p className="text-foreground/70 text-base leading-relaxed">
-                  I am a results-oriented Back-End Developer and Automation Specialist. My passion lies in constructing invisible systems that solve tangible problems. I focus on developing clean APIs, designing resilient database architectures, and deploying custom integrations.
+                  Sou um Desenvolvedor Back-End orientado por resultados e Especialista em Automação. Minha paixão está em construir sistemas invisíveis que resolvem problemas tangíveis. Foco em desenvolver APIs limpas, projetar arquiteturas de banco de dados resilientes e implantar integrações personalizadas que conectam tecnologias legadas com plataformas em nuvem modernas.
                 </p>
                 <p className="text-foreground/70 text-base leading-relaxed">
-                  With the rise of large language models, I have specialized in building autonomous AI Agent architectures using LangChain and workflow tools like n8n. By embedding AI into backend microservices, I translate raw intelligence into secure, structured API endpoints.
+                  Com o surgimento de grandes modelos de linguagem, me especializei em construir arquiteturas autônomas de Agentes IA usando LangChain e ferramentas de fluxo de trabalho como n8n. Ao incorporar IA em microsserviços backend, traduzo inteligência bruta em endpoints de API seguros e estruturados.
                 </p>
               </div>
             </FadeUp>
@@ -205,7 +214,7 @@ export default function Home() {
             <FadeUp delay={0.2}>
               <motion.img
                 src={PROFILE_ILLUSTRATION}
-                alt="Profile illustration"
+                alt="Ilustração do perfil"
                 className="w-full rounded-2xl"
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -217,21 +226,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="relative z-10 py-32 px-6 border-t border-white/10">
+      {/* Skills Section with LiquidBackground */}
+      <section id="skills" className="relative z-10 py-32 px-6 border-t border-white/10 overflow-hidden">
+        <div className="absolute inset-0 opacity-20 -z-10">
+          <LiquidBackground
+            colors={["#84CC16", "#84CC16", "#015b09"]}
+            width={1080}
+            height={1080}
+          />
+        </div>
+
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-20">
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-accent" />
-                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">02. Skills</span>
+                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">02. Habilidades</span>
                 <span className="h-px w-8 bg-accent" />
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Technical Stack
+                Stack Técnico
               </h2>
               <p className="text-foreground/70 text-base max-w-lg mx-auto">
-                Modern toolsets and frameworks used to craft resilient systems and workflow automations.
+                Ferramentas e frameworks modernos usados para criar sistemas resilientes e automações de fluxo de trabalho.
               </p>
             </FadeUp>
           </div>
@@ -240,7 +257,9 @@ export default function Home() {
             {skills.map((skill, idx) => (
               <GlassCard key={skill.category} delay={idx * 0.1}>
                 <div className="space-y-4">
-                  <div className="text-3xl">{skill.icon}</div>
+                  <div className="text-3xl">
+                    <i className={skill.icon}></i>
+                  </div>
                   <h3 className="text-lg font-bold text-white">{skill.category}</h3>
                   <div className="flex flex-wrap gap-2">
                     {skill.items.map((item) => (
@@ -266,14 +285,14 @@ export default function Home() {
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-accent" />
-                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">03. Projects</span>
+                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">03. Projetos</span>
                 <span className="h-px w-8 bg-accent" />
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Featured Work
+                Trabalho em Destaque
               </h2>
               <p className="text-foreground/70 text-base max-w-lg mx-auto">
-                A selection of projects that showcase my expertise in backend systems and AI automation.
+                Uma seleção de projetos que demonstram minha expertise em sistemas backend e automação com IA.
               </p>
             </FadeUp>
           </div>
@@ -289,7 +308,7 @@ export default function Home() {
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-bold text-accent mb-3 uppercase tracking-widest">Highlights</h4>
+                      <h4 className="text-sm font-bold text-accent mb-3 uppercase tracking-widest">Destaques</h4>
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                         {project.highlights.map((highlight) => (
                           <li key={highlight} className="flex items-center gap-2 text-sm text-foreground/70">
@@ -325,11 +344,11 @@ export default function Home() {
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-accent" />
-                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">04. Experience</span>
+                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">04. Experiência</span>
                 <span className="h-px w-8 bg-accent" />
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Career History
+                Histórico Profissional
               </h2>
             </FadeUp>
           </div>
@@ -372,13 +391,13 @@ export default function Home() {
             <FadeUp>
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="h-px w-8 bg-accent" />
-                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">05. Contact</span>
+                <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">05. Contato</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Get In Touch
+                Entre em Contato
               </h2>
               <p className="text-foreground/70 text-base max-w-lg mx-auto">
-                Whether you have an automation project, database queries to optimize, or just want to chat about agentic AI models - drop me a message.
+                Se você tem um projeto de automação, dúvidas sobre otimização de banco de dados ou apenas quer conversar sobre modelos de IA agentic - me envie uma mensagem.
               </p>
             </FadeUp>
           </div>
@@ -397,7 +416,7 @@ export default function Home() {
               </GlassCard>
 
               <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
-                <Github className="w-5 h-5 text-accent flex-shrink-0" />
+                <i className="fab fa-github text-accent w-5 h-5"></i>
                 <a
                   href="https://github.com/jeroninho"
                   target="_blank"
@@ -410,7 +429,7 @@ export default function Home() {
               </GlassCard>
 
               <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
-                <Linkedin className="w-5 h-5 text-accent flex-shrink-0" />
+                <i className="fab fa-linkedin text-accent w-5 h-5"></i>
                 <a
                   href="https://linkedin.com/in/mateusjeronimo"
                   target="_blank"
@@ -429,7 +448,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="relative z-10 border-t border-white/10 bg-background/80 backdrop-blur-sm py-8 px-6">
         <div className="max-w-5xl mx-auto text-center text-sm text-foreground/60">
-          <p>© 2026 Mateus Jeronimo. All rights reserved.</p>
+          <p>© 2026 Mateus Jeronimo. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>
