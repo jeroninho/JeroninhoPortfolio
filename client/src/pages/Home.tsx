@@ -111,6 +111,7 @@ export default function Home() {
     {
       role: "Analista de Dados & Engenheiro de Automação com IA",
       company: "Kaizen Gaming",
+      logo: "/manus-storage/pasted_file_PQnrBf_image_27ce2c39.png",
       period: "Jan 2025 - Maio 2026",
       description: "Conduzi pesquisa, modelagem de sistemas e iniciativas de aprendizado de máquina para enfrentar desafios comerciais e operacionais. Desenvolvi Agentes IA e soluções de automação que melhoraram significativamente a produtividade da equipe e a eficiência do fluxo de trabalho. Criei um bot Slack com notificações em tempo real e recursos de observabilidade para equipes de gestão e operações. Integrei Jira Cloud, Zendesk, Consumidor.gov e Google Workspace para otimizar processos de suporte e gestão de dados. Construí um pipeline de conhecimento IA automatizado integrado com Confluence para melhorar a acessibilidade de informações e gestão de conhecimento.",
       skills: ["NodeJS", "Machine Learning", "Agentes IA", "n8n", "Slack API", "Jira Cloud", "Zendesk", "Google Workspace"],
@@ -359,7 +360,7 @@ export default function Home() {
           <div className="space-y-16">
             {projects.map((project, idx) => (
               <FadeUp key={project.title} delay={idx * 0.1}>
-                <GlassCard className="p-8">
+                <GlassCard className="p-8 bg-transparent">
                   <div className="space-y-6">
                     <div>
                       <h3 className="text-2xl font-bold text-white mb-3">{project.title}</h3>
@@ -422,12 +423,17 @@ export default function Home() {
           <div className="space-y-8">
             {experience.map((exp, idx) => (
               <FadeUp key={exp.company} delay={idx * 0.1}>
-                <GlassCard className="p-8">
+                <GlassCard className="p-8 bg-transparent">
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                        <p className="text-accent font-medium">{exp.company}</p>
+                      <div className="flex items-center gap-4">
+                        {exp.logo && (
+                          <img src={exp.logo} alt={exp.company} className="h-12 w-auto" />
+                        )}
+                        <div>
+                          <h3 className="text-xl font-bold text-white">{exp.role}</h3>
+                          <p className="text-accent font-medium">{exp.company}</p>
+                        </div>
                       </div>
                       <span className="text-sm text-foreground/60 whitespace-nowrap">{exp.period}</span>
                     </div>
