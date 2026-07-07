@@ -11,6 +11,8 @@ import BlurText from "@/components/BlurText";
 import LogoLoop from "@/components/LogoLoop";
 import { SiNodedotjs, SiPostgresql, SiDocker, SiRedis, SiTypescript } from "react-icons/si";
 import { FaAws } from "react-icons/fa";
+import ContactForm from "@/components/ContactForm";
+import { TerminalDemo } from "@/components/TerminalDemo";
 
 const PORTFOLIO_BG = "/manus-storage/portfolio_bg_e570bc95.png";
 const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
@@ -332,7 +334,7 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background/50">
+      <section id="projects" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-20">
             <FadeUp>
@@ -341,9 +343,13 @@ export default function Home() {
                 <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">03. Projetos</span>
                 <span className="h-px w-8 bg-accent" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Trabalho em Destaque
-              </h2>
+              <BlurText
+                text="Trabalho em Destaque"
+                delay={200}
+                animateBy="words"
+                direction="top"
+                className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+              />
               <p className="text-foreground/70 text-base max-w-lg mx-auto">
                 Uma seleção de projetos que demonstram minha expertise em sistemas backend e automação com IA.
               </p>
@@ -382,6 +388,13 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
+
+                    {project.title === "SocialMetaCollector" && (
+                      <div className="pt-6 border-t border-white/10">
+                        <h4 className="text-sm font-bold text-accent mb-4 uppercase tracking-widest">Demo de Instalação</h4>
+                        <TerminalDemo />
+                      </div>
+                    )}
                   </div>
                 </GlassCard>
               </FadeUp>
@@ -391,7 +404,7 @@ export default function Home() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="relative z-10 py-32 px-6 border-t border-white/10">
+      <section id="experience" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-20">
             <FadeUp>
@@ -438,7 +451,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background/50">
+      <section id="contact" className="relative z-10 py-32 px-6 border-t border-white/10 bg-background">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <FadeUp>
@@ -446,55 +459,64 @@ export default function Home() {
                 <span className="h-px w-8 bg-accent" />
                 <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">05. Contato</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-                Entre em Contato
-              </h2>
+              <BlurText
+                text="Entre em Contato"
+                delay={200}
+                animateBy="words"
+                direction="top"
+                className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+              />
               <p className="text-foreground/70 text-base max-w-lg mx-auto">
                 Se você tem um projeto de automação, dúvidas sobre otimização de banco de dados ou apenas quer conversar sobre modelos de IA agentic - me envie uma mensagem.
               </p>
             </FadeUp>
           </div>
 
-          <FadeUp delay={0.2}>
-            <div className="space-y-4">
-              <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
-                <Mail className="w-5 h-5 text-accent flex-shrink-0" />
-                <a
-                  href="mailto:mateusjeronimoferreira@gmail.com"
-                  className="flex-1 text-foreground/70 hover:text-white transition-colors"
-                >
-                  mateusjeronimoferreira@gmail.com
-                </a>
-                <ExternalLink className="w-4 h-4 text-foreground/40" />
-              </GlassCard>
+          <div className="space-y-12">
+            <ContactForm />
 
-              <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
-                <i className="fab fa-github text-accent w-5 h-5"></i>
-                <a
-                  href="https://github.com/jeroninho"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 text-foreground/70 hover:text-white transition-colors"
-                >
-                  github.com/jeroninho
-                </a>
-                <ExternalLink className="w-4 h-4 text-foreground/40" />
-              </GlassCard>
+            <FadeUp delay={0.3}>
+              <div className="space-y-4">
+                <h3 className="text-center text-sm font-bold tracking-widest uppercase text-accent mb-6">Ou conecte-se diretamente</h3>
+                <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
+                  <Mail className="w-5 h-5 text-accent flex-shrink-0" />
+                  <a
+                    href="mailto:mateusjeronimoferreira@gmail.com"
+                    className="flex-1 text-foreground/70 hover:text-white transition-colors"
+                  >
+                    mateusjeronimoferreira@gmail.com
+                  </a>
+                  <ExternalLink className="w-4 h-4 text-foreground/40" />
+                </GlassCard>
 
-              <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
-                <i className="fab fa-linkedin text-accent w-5 h-5"></i>
-                <a
-                  href="https://linkedin.com/in/mateusjeronimo"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 text-foreground/70 hover:text-white transition-colors"
-                >
-                  linkedin.com/in/mateusjeronimo
-                </a>
-                <ExternalLink className="w-4 h-4 text-foreground/40" />
-              </GlassCard>
-            </div>
-          </FadeUp>
+                <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
+                  <i className="fab fa-github text-accent w-5 h-5"></i>
+                  <a
+                    href="https://github.com/jeroninho"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 text-foreground/70 hover:text-white transition-colors"
+                  >
+                    github.com/jeroninho
+                  </a>
+                  <ExternalLink className="w-4 h-4 text-foreground/40" />
+                </GlassCard>
+
+                <GlassCard className="p-4 flex items-center gap-4 hover:border-accent/50">
+                  <i className="fab fa-linkedin text-accent w-5 h-5"></i>
+                  <a
+                    href="https://linkedin.com/in/mateusjeronimo"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 text-foreground/70 hover:text-white transition-colors"
+                  >
+                    linkedin.com/in/mateusjeronimo
+                  </a>
+                  <ExternalLink className="w-4 h-4 text-foreground/40" />
+                </GlassCard>
+              </div>
+            </FadeUp>
+          </div>
         </div>
       </section>
 
