@@ -14,7 +14,8 @@ import { FaAws } from "react-icons/fa";
 import ContactForm from "@/components/ContactForm";
 import { TerminalDemo } from "@/components/TerminalDemo";
 
-const PORTFOLIO_BG = "/manus-storage/portfolio_bg_e570bc95.png";
+const PORTFOLIO_BG = "/manus-storage/matrix-style-binary-code-digital-background-with-falling-numbers_1017-25336_d7aa2e2a.avif";
+const DARK_SOULS_GIF = "/manus-storage/dark_soulsgifportfolio_4f885533.gif";
 const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
 
 interface FadeUpProps {
@@ -139,7 +140,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <motion.img
             src={PORTFOLIO_BG}
-            alt="Fundo de folhas tropicais"
+            alt="Fundo digital com código binário verde"
             className="w-full h-full object-cover"
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
@@ -150,15 +151,6 @@ export default function Home() {
 
         {/* Content */}
         <div className="relative z-10 max-w-4xl text-center flex flex-col items-center px-4 sm:px-6">
-          <FadeUp delay={0.1}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/[0.05] border border-white/10 rounded-full backdrop-blur-md mb-8">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-              <span className="text-xs font-bold tracking-widest uppercase text-accent font-mono">
-                Disponível para Projetos Selecionados
-              </span>
-            </div>
-          </FadeUp>
-
           <BlurIn delay={0.2}>
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-white leading-[1.1] mb-4 sm:mb-6">
               Mateus Jeronimo
@@ -239,15 +231,30 @@ export default function Home() {
             </FadeUp>
 
             <FadeUp delay={0.2}>
-              <motion.img
-                src={PROFILE_ILLUSTRATION}
-                alt="Ilustração do perfil"
-                className="w-full rounded-2xl"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              />
+              <div className="space-y-5">
+                <motion.div
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-2xl"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <img
+                    src={DARK_SOULS_GIF}
+                    alt="Animação de Dark Souls em uma fogueira"
+                    className="block aspect-[77/37] w-full object-cover"
+                  />
+                </motion.div>
+                <motion.img
+                  src={PROFILE_ILLUSTRATION}
+                  alt="Ilustração do perfil"
+                  className="w-full rounded-2xl"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.12 }}
+                />
+              </div>
             </FadeUp>
           </div>
         </div>
