@@ -1,5 +1,8 @@
 # Tarefas da atualização visual
 
+- [x] Fazer upload da nova ilustração de perfil e substituir a imagem animada na seção “Por Trás do Código”.
+- [x] Validar a seção atualizada em desktop e mobile e salvar um checkpoint.
+
 - [x] Fazer upload do GIF de Dark Souls e da imagem Matrix para os assets persistentes do WebDev.
 - [x] Substituir o background do Hero pela imagem Matrix.
 - [x] Remover o selo “Disponível para projetos selecionados” do Hero.

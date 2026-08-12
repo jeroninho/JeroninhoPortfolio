@@ -16,7 +16,7 @@ import { TerminalDemo } from "@/components/TerminalDemo";
 
 const PORTFOLIO_BG = "/manus-storage/matrix-style-binary-code-digital-background-with-falling-numbers_1017-25336_d7aa2e2a.avif";
 const DARK_SOULS_GIF = "/manus-storage/dark_soulsgifportfolio_4f885533.gif";
-const PROFILE_ILLUSTRATION = "/manus-storage/mateus_profile_3d_b6fdd700.png";
+const PROFILE_ILLUSTRATION = "/manus-storage/myself_draw_3cbe3204.png";
 
 interface FadeUpProps {
   children: React.ReactNode;
@@ -248,7 +248,7 @@ export default function Home() {
                 <motion.img
                   src={PROFILE_ILLUSTRATION}
                   alt="Ilustração do perfil"
-                  className="w-full rounded-2xl"
+                  className="w-full rounded-2xl object-cover object-center"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
