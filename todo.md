@@ -1,5 +1,7 @@
 # Tarefas da atualização visual
 
+- [x] Substituir o logo do menu por um monograma “MJ” com letras brancas e validar desktop/mobile.
+
 - [x] Fazer upload da nova ilustração de perfil e substituir a imagem animada na seção “Por Trás do Código”.
 - [x] Validar a seção atualizada em desktop e mobile e salvar um checkpoint.
 

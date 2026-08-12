@@ -43,10 +43,10 @@ export default function Navigation() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <div className="w-7 h-7 sm:w-8 sm:h-8 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
-            <span className="text-background text-xs sm:text-sm font-bold">&lt;/&gt;</span>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-accent rounded-xl flex items-center justify-center flex-shrink-0 shadow-[0_0_24px_rgba(132,204,22,0.22)]">
+            <span className="text-white text-xs sm:text-sm font-black tracking-[-0.16em] translate-x-[-0.04em]">MJ</span>
           </div>
-          <span className="hidden sm:inline text-sm sm:text-base">Mateus</span>
+          <span className="hidden sm:inline text-sm sm:text-base font-semibold tracking-tight">Mateus</span>
         </motion.a>
 
         {/* Desktop Navigation */}
